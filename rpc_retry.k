@@ -1,6 +1,6 @@
 namespace rpc_retry;
 import std;
-import .internal.core;
+import .internal.rpc_retry_core;
 
 struct RetryPlan {
     ok:           bool = false,
@@ -35,13 +35,13 @@ fn schedule_retry(
     if !idempotent {
         return RetryPlan { ok: false, rc: 2, .. };
     }
-    if !core::is_retryable_status(status_code) {
+    if !rpc_retry_core::is_retryable_status(status_code) {
         return RetryPlan { ok: false, rc: 3, .. };
     }
     if attempt + 1 >= max_attempts {
         return RetryPlan { ok: false, rc: 4, .. };
     }
-    let delay = core::exp_backoff(base_ms, attempt, max_delay_ms);
+    let delay = rpc_retry_core::exp_backoff(base_ms, attempt, max_delay_ms);
     if delay >= remaining_ms {
         return RetryPlan { ok: false, rc: 5, delay_ms: delay, .. };
     }

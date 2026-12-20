@@ -1,4 +1,4 @@
-namespace core;
+namespace rpc_retry_core;
 import std;
 
 fn is_retryable_status(code: i64) -> bool {
