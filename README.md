@@ -1,6 +1,6 @@
 # k-rpc-retry
 
-K0475 · 幂等重试策略 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0475 · 幂等重试策略 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 幂等指数退避重试调度：拦截非幂等调用与不可重试错误码、执行最大尝试次数与截止时间预算约束。
 
@@ -11,7 +11,7 @@ K0475 · 幂等重试策略 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import rpc_retry;`：
 
 ```sh
-k add kense-labs/k-rpc-retry --version "^0.1.0"
+k add kense-labs/k-rpc-retry --version "^0.1.1"
 k lock
 k audit
 ```
