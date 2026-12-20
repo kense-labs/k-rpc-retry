@@ -21,5 +21,17 @@ fn main() {
     // 03: isolated replay
     let r3 = rpc_retry::schedule_retry(8, true, 1, 3, 25, 100, 51);
     assert(r3.ok && r3.delay_ms == 50);
+    // diagnostic coverage
+    assert(rpc_retry::retry_diagnostic(0) == "ok");
+    assert(rpc_retry::retry_diagnostic(1) == "invalid_retry_config");
+    assert(rpc_retry::retry_diagnostic(2) == "non_idempotent_call_not_retryable");
+    assert(rpc_retry::retry_diagnostic(3) == "non_retryable_status_code");
+    assert(rpc_retry::retry_diagnostic(4) == "retry_attempts_exhausted");
+    assert(rpc_retry::retry_diagnostic(5) == "retry_exceeds_deadline_budget");
+    assert(rpc_retry::retry_diagnostic(99) == "unknown_retry_error");
+    assert(rpc_retry::retry_diagnostic(-1) == "unknown_retry_error");
+    // edge coverage
+    let e5 = rpc_retry::schedule_retry(14, true, 0, 0, 50, 150, 500);
+    assert(!e5.ok && e5.rc == 1 && rpc_retry::retry_diagnostic(e5.rc) == "invalid_retry_config");
     print("E2E OK");
 }
