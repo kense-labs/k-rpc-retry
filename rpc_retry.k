@@ -10,7 +10,7 @@ struct RetryPlan {
     next_attempt: i64  = 0,
 }
 
-fn retry_diagnostic(rc: i64) -> const u8[:] {
+inline fn retry_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid_retry_config"; }
     if rc == 2 { return "non_idempotent_call_not_retryable"; }
@@ -20,7 +20,7 @@ fn retry_diagnostic(rc: i64) -> const u8[:] {
     return "unknown_retry_error";
 }
 
-fn schedule_retry(
+inline fn schedule_retry(
     status_code:  i64,
     idempotent:   bool,
     attempt:      i64,
